@@ -1,0 +1,38 @@
+# Python & Testing
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Node & Frontend build
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Local SQLite & Environment
+.env
+*.db
+*.db-shm
+*.db-wal
+
+# Generated runtime artifacts (keep demo datasets & webp assets)
+checkpoints/*.json
+models/*.pkl
+datasets/raw/*
+datasets/processed/*
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+!checkpoints/.gitkeep
+!models/.gitkeep
+reports/*.csv
+reports/*.json
+reports/*.pdf
+
+# OS / IDE / ML scratch
+.DS_Store
+Thumbs.db
+*.zip
+catboost_info/

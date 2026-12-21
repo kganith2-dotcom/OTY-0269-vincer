@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: fireline360
+      POSTGRES_USER: fireline
+      POSTGRES_PASSWORD: fireline_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      FIRELINE_DB_URL: postgresql+psycopg2://fireline:fireline_password@postgres:5432/fireline360
+      REDIS_URL: redis://redis:6379/0
+      FIRELINE_SECRET_KEY: ${FIRELINE_SECRET_KEY:-fireline-360-docker-secret}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./datasets:/app/datasets
+      - ./models:/app/models
+      - ./checkpoints:/app/checkpoints
+      - ./reports:/app/reports
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
