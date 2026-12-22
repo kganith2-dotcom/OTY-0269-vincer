@@ -1,0 +1,9 @@
+grid:
+  rows: 64
+  cols: 64
+  cell_size_m: 100
+time_step_minutes: 10
+random_seed: 42
+demo_only:
+  enabled: true
+  warning: "Synthetic layers are for software tests only; not real-world forecasts."
